@@ -1,0 +1,496 @@
+
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Sắc Màu Đêm Rằm</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{
+ font-family:Arial,sans-serif;
+ background:#100d28;color:#fff;
+ line-height:1.6;
+}
+header{
+ background:rgba(25,17,54,.96);
+ padding:16px 5%;
+ display:flex;justify-content:space-between;
+ align-items:center;flex-wrap:wrap;gap:15px;
+ position:sticky;top:0;z-index:10;
+ border-bottom:1px solid #594078;
+}
+.logo{font-size:23px;font-weight:bold;color:#ffd477}
+nav{display:flex;gap:8px;flex-wrap:wrap}
+button{
+ cursor:pointer;border:none;border-radius:10px;
+ padding:10px 15px;font-weight:bold;
+ transition:.2s;
+}
+nav button{background:#352653;color:white}
+button:hover{transform:translateY(-2px);filter:brightness(1.2)}
+nav button.active{background:#ed9c43;color:#251334}
+.sound{background:#65418b;color:white}
+.hero{
+ min-height:440px;padding:80px 20px;
+ text-align:center;display:flex;
+ flex-direction:column;justify-content:center;
+ align-items:center;
+ background:
+ radial-gradient(circle at 50% 20%,#76508c,#24143f 55%,#100d28);
+}
+.hero h1{font-size:clamp(32px,6vw,60px);color:#ffd77c}
+.hero p{max-width:650px;margin:18px auto;color:#eee}
+.main-btn{
+ background:#f6b94d;color:#281634;
+ padding:15px 28px;font-size:16px;
+}
+.container{max-width:1100px;margin:auto;padding:40px 20px}
+.section-title{
+ text-align:center;color:#ffd477;
+ font-size:30px;margin-bottom:25px;
+}
+.panel{
+ background:#211a3d;border:1px solid #51406c;
+ border-radius:18px;padding:25px;margin-bottom:20px;
+}
+.grid{
+ display:grid;
+ grid-template-columns:repeat(auto-fit,minmax(220px,1fr));
+ gap:20px;
+}
+.item{
+ background:#30234c;border-radius:15px;
+ padding:20px;text-align:center;
+}
+.item .emoji{font-size:55px}
+.item h3{color:#ffd477;margin:10px}
+.item p{font-size:14px;color:#ddd}
+.item button{margin-top:15px;background:#e8a94c;color:#241633}
+.page{display:none}
+.page.active{display:block}
+input,select,textarea{
+ width:100%;padding:12px;margin:9px 0;
+ border-radius:9px;border:1px solid #80669e;
+ background:#17122b;color:white;
+}
+textarea{min-height:100px}
+.action{
+ background:#eeb04f;color:#271834;
+ margin-top:10px;
+}
+.points{
+ display:inline-block;background:#543b70;
+ padding:8px 15px;border-radius:20px;color:#ffdb84;
+}
+footer{
+ text-align:center;padding:30px;
+ background:#1d1633;color:#c8b9d9;
+}
+.modal{
+ display:none;position:fixed;inset:0;
+ background:#000b;z-index:20;
+ justify-content:center;align-items:center;padding:15px;
+}
+.modal.show{display:flex}
+.modal-content{
+ width:100%;max-width:400px;
+ background:#271d42;padding:25px;border-radius:18px;
+}
+.close{float:right;background:#694b82;color:white}
+.small{font-size:13px;color:#cbbddc}
+#volume{width:120px;vertical-align:middle}
+#notice{color:#ffd477;margin-top:12px}
+</style>
+</head>
+
+<body>
+
+<header>
+ <div class="logo">🏮 SẮC MÀU ĐÊM RẰM</div>
+
+ <nav>
+  <button class="active" onclick="showPage('home',this)">Trang chủ</button>
+  <button onclick="showPage('explore',this)">Khám phá</button>
+  <button onclick="showPage('create',this)">Sáng tạo</button>
+  <button onclick="showPage('gallery',this)">Triển lãm</button>
+  <button onclick="showPage('memory',this)">Kỷ niệm</button>
+  <button onclick="showPage('profile',this)">Hồ sơ</button>
+ </nav>
+
+ <div>
+  <button class="sound" onclick="changeVolume(-0.1)">➖</button>
+  <input id="volume" type="range" min="0" max="100"
+   value="50" oninput="setVolume(this.value)">
+  <button class="sound" onclick="changeVolume(0.1)">➕</button>
+  <button class="sound" onclick="toggleMute()" id="mute">🔊</button>
+  <button class="sound" onclick="playBell()">♪</button>
+  <button class="sound" onclick="openLogin()">Đăng nhập</button>
+ </div>
+</header>
+
+<!-- TRANG CHỦ -->
+<section id="home" class="page active">
+ <div class="hero">
+  <div style="font-size:75px">🌕 🏮 🌟</div>
+  <h1>Chào mừng đến với Đêm Rằm</h1>
+  <p>
+   Cùng khám phá vẻ đẹp của những chiếc đèn lồng truyền thống,
+   tìm hiểu văn hóa Trung Thu và sáng tạo nên những sản phẩm
+   mang dấu ấn riêng của bạn.
+  </p>
+  <button class="main-btn" onclick="showPage('explore')">
+   BẮT ĐẦU KHÁM PHÁ ✨
+  </button>
+ </div>
+
+ <div class="container">
+  <h2 class="section-title">🌟 Hành trình đêm rằm</h2>
+  <div class="grid">
+   <div class="item">
+    <div class="emoji">🏮</div>
+    <h3>Khám phá</h3>
+    <p>Tìm hiểu các loại đèn lồng truyền thống.</p>
+    <button onclick="showPage('explore')">Khám phá ngay</button>
+   </div>
+   <div class="item">
+    <div class="emoji">🎨</div>
+    <h3>Sáng tạo</h3>
+    <p>Tự do lựa chọn ý tưởng thiết kế đèn.</p>
+    <button onclick="showPage('create')">Sáng tạo ngay</button>
+   </div>
+   <div class="item">
+    <div class="emoji">🖼️</div>
+    <h3>Triển lãm</h3>
+    <p>Ngắm nhìn và bình chọn các tác phẩm.</p>
+    <button onclick="showPage('gallery')">Tham quan</button>
+   </div>
+   <div class="item">
+    <div class="emoji">📸</div>
+    <h3>Kỷ niệm</h3>
+    <p>Lưu giữ những khoảnh khắc đẹp.</p>
+    <button onclick="showPage('memory')">Xem kỷ niệm</button>
+   </div>
+  </div>
+ </div>
+</section>
+
+<!-- KHÁM PHÁ -->
+<section id="explore" class="page container">
+ <h2 class="section-title">🏮 Khám phá thế giới đèn lồng</h2>
+ <div class="grid">
+  <div class="item">
+   <div class="emoji">⭐</div>
+   <h3>Đèn ông sao</h3>
+   <p>Biểu tượng quen thuộc của Tết Trung Thu,
+   gắn với tuổi thơ và niềm vui rước đèn.</p>
+   <p>Nguyên liệu: Tre, giấy màu, keo dán.</p>
+   <button onclick="info('Đèn ông sao','Đèn ông sao thường xuất hiện trong dịp Tết Trung Thu. Hình dáng ngôi sao tượng trưng cho niềm vui, ánh sáng và tuổi thơ. Đèn thường được làm từ tre và giấy màu.')">Tìm hiểu</button>
+  </div>
+  <div class="item">
+   <div class="emoji">🐟</div>
+   <h3>Đèn cá chép</h3>
+   <p>Hình tượng cá chép mang nét đẹp dân gian,
+   gắn với sự nỗ lực và ước vọng tốt đẹp.</p>
+   <p>Nguyên liệu: Tre, giấy màu.</p>
+   <button onclick="info('Đèn cá chép','Đèn cá chép là một hình tượng trang trí quen thuộc trong văn hóa dân gian, thường được làm bằng khung tre và giấy màu.')">Tìm hiểu</button>
+  </div>
+  <div class="item">
+   <div class="emoji">🌸</div>
+   <h3>Đèn hoa sen</h3>
+   <p>Mang vẻ đẹp thanh tao, nhẹ nhàng và
+   gần gũi với văn hóa Việt Nam.</p>
+   <p>Nguyên liệu: Giấy màu, khung đèn.</p>
+   <button onclick="info('Đèn hoa sen','Đèn hoa sen lấy cảm hứng từ hình ảnh hoa sen, biểu tượng của vẻ đẹp thanh khiết trong văn hóa Việt Nam.')">Tìm hiểu</button>
+  </div>
+  <div class="item">
+   <div class="emoji">🌙</div>
+   <h3>Đèn kéo quân</h3>
+   <p>Loại đèn truyền thống với những hình ảnh
+   chuyển động khi thắp sáng.</p>
+   <p>Nguyên liệu: Giấy, tre, vật liệu làm trục quay.</p>
+   <button onclick="info('Đèn kéo quân','Đèn kéo quân là loại đèn truyền thống có các hình trang trí chuyển động nhờ luồng khí nóng từ nguồn sáng.')">Tìm hiểu</button>
+  </div>
+ </div>
+</section>
+
+<!-- SÁNG TẠO -->
+<section id="create" class="page container">
+ <h2 class="section-title">🎨 Không gian sáng tạo</h2>
+ <div class="panel">
+  <h3>Thiết kế ý tưởng lồng đèn của bạn</h3>
+  <label>Chọn loại đèn</label>
+  <select id="lantern">
+   <option>Đèn ông sao</option>
+   <option>Đèn cá chép</option>
+   <option>Đèn hoa sen</option>
+   <option>Đèn kéo quân</option>
+  </select>
+
+  <label>Màu sắc chủ đạo</label>
+  <select id="color">
+   <option>Đỏ và vàng</option>
+   <option>Hồng và tím</option>
+   <option>Xanh và trắng</option>
+   <option>Nhiều màu sắc</option>
+  </select>
+
+  <label>Không gian trang trí</label>
+  <select id="scene">
+   <option>Đêm trăng rằm</option>
+   <option>Con phố Trung Thu</option>
+   <option>Sân trường</option>
+   <option>Vườn hoa</option>
+  </select>
+
+  <label>Tên tác phẩm</label>
+  <input id="artname" placeholder="Nhập tên tác phẩm...">
+
+  <label>Ý tưởng đặc biệt</label>
+  <textarea id="idea" placeholder="Mô tả ý tưởng của bạn..."></textarea>
+
+  <button class="action" onclick="createArt()">Hoàn thành ý tưởng ✨</button>
+  <div id="result"></div>
+ </div>
+</section>
+
+<!-- TRIỂN LÃM -->
+<section id="gallery" class="page container">
+ <h2 class="section-title">🖼️ Triển lãm đêm rằm</h2>
+ <div class="panel">
+  <p>Đây là không gian trưng bày các ý tưởng đèn lồng
+  được tạo trong phiên trải nghiệm này.</p>
+  <div id="galleryItems" class="grid"></div>
+ </div>
+</section>
+
+<!-- KỶ NIỆM -->
+<section id="memory" class="page container">
+ <h2 class="section-title">📸 Kho kỷ niệm</h2>
+ <div class="panel">
+  <h3>Lưu giữ khoảnh khắc Trung Thu</h3>
+  <input type="file" id="photo" accept="image/*">
+  <textarea id="memoryText" placeholder="Viết lời nhắn về kỷ niệm..."></textarea>
+  <button class="action" onclick="saveMemory()">Lưu kỷ niệm</button>
+  <div id="memories"></div>
+ </div>
+</section>
+
+<!-- HỒ SƠ -->
+<section id="profile" class="page container">
+ <h2 class="section-title">👤 Hồ sơ của bạn</h2>
+ <div class="panel">
+  <div style="font-size:55px">👤</div>
+  <h3 id="username">Khách tham quan</h3>
+  <p class="points">🏮 Điểm thưởng: <span id="points">0</span></p>
+  <p id="loginStatus">Bạn chưa đăng nhập.</p>
+  <button class="action" onclick="openLogin()">Đăng nhập / Đăng ký</button>
+  <button class="sound" onclick="logout()">Đăng xuất</button>
+ </div>
+</section>
+
+<footer>
+ <h3>🏮 SẮC MÀU ĐÊM RẰM 🌕</h3>
+ <p>Gìn giữ nét đẹp truyền thống – Lan tỏa văn hóa Việt Nam.</p>
+ <p>© 2026 | Dự án trải nghiệm văn hóa Trung Thu</p>
+</footer>
+
+<!-- HỘP ĐĂNG NHẬP -->
+<div class="modal" id="loginModal">
+ <div class="modal-content">
+  <button class="close" onclick="closeLogin()">Đóng ✕</button>
+  <h2 style="color:#ffd477;margin:20px 0">👤 Tài khoản</h2>
+  <input id="loginName" placeholder="Tên hiển thị">
+  <input id="loginPassword" type="password"
+   placeholder="Mật khẩu (chỉ minh họa)">
+  <p class="small">Đây là chức năng đăng nhập thử nghiệm trên thiết bị,
+  chưa có máy chủ xác thực. Không nhập mật khẩu thật.</p>
+  <button class="action" onclick="login()">Đăng nhập / Tạo phiên thử</button>
+  <p id="notice"></p>
+ </div>
+</div>
+
+<script>
+let points = 0;
+let currentUser = "";
+let volume = 0.5;
+let muted = false;
+let audioContext;
+
+function showPage(id,btn){
+ document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));
+ document.getElementById(id).classList.add('active');
+ document.querySelectorAll('nav button').forEach(b=>b.classList.remove('active'));
+ if(btn) btn.classList.add('active');
+ window.scrollTo({top:0,behavior:'smooth'});
+}
+
+function openLogin(){
+ document.getElementById('loginModal').classList.add('show');
+}
+function closeLogin(){
+ document.getElementById('loginModal').classList.remove('show');
+}
+
+function login(){
+ let name=document.getElementById('loginName').value.trim();
+ if(!name){
+  document.getElementById('notice').innerText="Vui lòng nhập tên hiển thị.";
+  return;
+ }
+ currentUser=name;
+ document.getElementById('username').innerText=name;
+ document.getElementById('loginStatus').innerText="Đang sử dụng phiên thử nghiệm.";
+ document.getElementById('notice').innerText="Đã tạo phiên trải nghiệm!";
+ document.getElementById('loginPassword').value="";
+ setTimeout(closeLogin,900);
+}
+function logout(){
+ currentUser="";
+ document.getElementById('username').innerText="Khách tham quan";
+ document.getElementById('loginStatus').innerText="Bạn chưa đăng nhập.";
+}
+
+function updatePoints(n){
+ points+=n;
+ document.getElementById('points').innerText=points;
+}
+
+function info(title,description){
+ alert(title+"\\n\\n"+description);
+}
+
+function createArt(){
+ let name=document.getElementById('artname').value.trim() || "Tác phẩm đêm rằm";
+ let lantern=document.getElementById('lantern').value;
+ let color=document.getElementById('color').value;
+ let scene=document.getElementById('scene').value;
+ let idea=document.getElementById('idea').value;
+
+ let art={name,lantern,color,scene,idea};
+ let list=JSON.parse(sessionStorage.getItem('arts')||'[]');
+ list.push(art);
+ sessionStorage.setItem('arts',JSON.stringify(list));
+
+ document.getElementById('result').innerHTML=
+ `<div class="panel">
+ <h3>✨ ${escapeHTML(name)}</h3>
+ <p>🏮 ${escapeHTML(lantern)}</p>
+ <p>🎨 ${escapeHTML(color)}</p>
+ <p>🌙 ${escapeHTML(scene)}</p>
+ <p>${escapeHTML(idea)}</p>
+ <p class="points">+10 điểm thưởng</p></div>`;
+
+ updatePoints(10);
+ renderGallery();
+}
+
+function renderGallery(){
+ let list=JSON.parse(sessionStorage.getItem('arts')||'[]');
+ document.getElementById('galleryItems').innerHTML=list.map((a,i)=>`
+ <div class="item">
+ <div class="emoji">🏮</div>
+ <h3>${escapeHTML(a.name)}</h3>
+ <p>${escapeHTML(a.lantern)} – ${escapeHTML(a.color)}</p>
+ <p>${escapeHTML(a.scene)}</p>
+ <button onclick="vote(${i})">⭐ Bình chọn</button>
+ </div>`).join('');
+}
+function vote(i){
+ let votes=JSON.parse(sessionStorage.getItem('votes')||'[]');
+ if(votes.includes(i)){
+  alert('Bạn đã bình chọn tác phẩm này!');
+  return;
+ }
+ votes.push(i);
+ sessionStorage.setItem('votes',JSON.stringify(votes));
+ updatePoints(2);
+ alert('Cảm ơn bạn đã bình chọn! +2 điểm.');
+}
+
+function escapeHTML(str){
+ return String(str).replace(/[&<>"']/g,c=>({
+ '&':'&amp;','<':'&lt;','>':'&gt;',
+ '"':'&quot;',"'":'&#39;'
+ })[c]);
+}
+
+function saveMemory(){
+ let text=document.getElementById('memoryText').value.trim();
+ let file=document.getElementById('photo').files[0];
+ if(!text&&!file){alert('Hãy nhập lời nhắn hoặc chọn ảnh.');return;}
+ if(file){
+  if(file.size>2*1024*1024){
+   alert('Ảnh minh họa cần nhỏ hơn 2 MB.');
+   return;
+  }
+  let reader=new FileReader();
+  reader.onload=e=>displayMemory(text,e.target.result);
+  reader.readAsDataURL(file);
+ }else displayMemory(text,'');
+}
+
+function displayMemory(text,img){
+ let div=document.createElement('div');
+ div.className='item';
+ if(img){
+  let picture=document.createElement('img');
+  picture.src=img;
+  picture.style.width='100%';
+  picture.style.borderRadius='10px';
+  div.appendChild(picture);
+ }
+ let p=document.createElement('p');
+ p.textContent=text || 'Kỷ niệm Trung Thu';
+ div.appendChild(p);
+ document.getElementById('memories').prepend(div);
+ document.getElementById('memoryText').value='';
+ document.getElementById('photo').value='';
+}
+
+function setVolume(v){
+ volume=Number(v)/100;
+ if(audioContext) updateAudioVolume();
+}
+function changeVolume(n){
+ volume=Math.max(0,Math.min(1,volume+n));
+ document.getElementById('volume').value=volume*100;
+ if(audioContext) updateAudioVolume();
+}
+function toggleMute(){
+ muted=!muted;
+ document.getElementById('mute').innerText=muted?'🔇':'🔊';
+ if(audioContext) updateAudioVolume();
+}
+function updateAudioVolume(){
+ // Âm lượng của hiệu ứng âm thanh minh họa
+ if(masterGain) masterGain.gain.value=muted?0:volume;
+}
+let masterGain=null;
+function playBell(){
+ try{
+  audioContext=audioContext||new (window.AudioContext||window.webkitAudioContext)();
+  if(audioContext.state==='suspended') audioContext.resume();
+  if(!masterGain){
+   masterGain=audioContext.createGain();
+   masterGain.connect(audioContext.destination);
+  }
+  updateAudioVolume();
+  let osc=audioContext.createOscillator();
+  let gain=audioContext.createGain();
+  osc.type='sine';
+  osc.frequency.value=660;
+  gain.gain.setValueAtTime(0.5,audioContext.currentTime);
+  gain.gain.exponentialRampToValueAtTime(0.001,audioContext.currentTime+0.8);
+  osc.connect(gain);
+  gain.connect(masterGain);
+  osc.start();
+  osc.stop(audioContext.currentTime+0.8);
+ }catch(e){
+  alert('Trình duyệt chưa hỗ trợ âm thanh.');
+ }
+}
+renderGallery();
+</script>
+</body>
+</html>
